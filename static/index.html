@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>BEST SMM PANEL</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="stylesheet" href="/static/style.css"></head>
+<body>
+<div id="demoBar">
+  <span>🧪 DEMO LOGIN:</span>
+  <button onclick="demoLogin('member')">Member</button>
+  <button onclick="demoLogin('owner')">Bot Owner /admin</button>
+  <button onclick="demoLogin('master')">Master Owner</button>
+  <span id="roleTag"></span>
+</div>
+
+<header id="topbar">
+  <button id="drawerBtn" class="iconbtn hidden" onclick="toggleDrawer()">☰</button>
+  <img id="panelLogo" class="hidden" alt="logo">
+  <div id="panelName">BEST SMM PANEL</div>
+  <button class="iconbtn" onclick="showNotices()">🔔</button>
+</header>
+
+<main id="memberView">
+  <!-- HOME -->
+  <section class="page" id="tab-home">
+    <div id="banners"></div>
+    <div class="seg"><button class="on" onclick="setKind(this,'smm')">▦ SMM Service</button>
+      <button onclick="setKind(this,'other')">💎 Other Service</button></div>
+    <div id="platforms" class="platforms"></div>
+    <h3 class="sec">🛒 PLACE NEW ORDER</h3>
+    <label class="lbl">⚡ QUICK SEARCH BY SERVICE ID / NAME</label>
+    <input id="svcSearch" placeholder="সার্ভিস আইডি দিয়ে সার্চ করুন" oninput="renderServices()">
+    <label class="lbl">1. CATEGORY SELECTION</label>
+    <select id="catSel" onchange="renderServices()"></select>
+    <label class="lbl">2. SERVICE SELECTION</label>
+    <select id="svcSel" onchange="svcInfo()"></select>
+    <div class="card" id="svcInfo"></div>
+    <label class="lbl">লিংক (Link)</label>
+    <input id="ordLink" placeholder="https://...">
+    <label class="lbl">পরিমাণ (Quantity)</label>
+    <input id="ordQty" type="number" value="1000" oninput="svcInfo()">
+    <div class="card rowb"><span>মোট চার্জ</span><b id="ordCharge">৳0</b></div>
+    <button class="bigbtn" onclick="placeOrder()">✅ অর্ডার সাবমিট করুন</button>
+  </section>
+
+  <!-- ORDERS -->
+  <section class="page hidden" id="tab-orders">
+    <h3 class="sec">📦 আমার অর্ডারসমূহ</h3>
+    <div class="seg" id="ordFilter">
+      <button class="on" onclick="filterOrders(this,'')">সব</button>
+      <button onclick="filterOrders(this,'pending')">Pending</button>
+      <button onclick="filterOrders(this,'processing')">Processing</button>
+      <button onclick="filterOrders(this,'completed')">Completed</button>
+    </div>
+    <div id="ordersList"></div>
+  </section>
+
+  <!-- REFER -->
+  <section class="page hidden" id="tab-refer">
+    <div class="card" id="referProfile"></div>
+    <div class="grid2" id="referStats"></div>
+    <div class="card"><label class="lbl">🔗 আপনার ইউনিক রেফারেল লিংক</label>
+      <div class="copyrow"><input id="refLink" readonly><button onclick="copyVal('refLink')">কপি</button></div></div>
+  </section>
+
+  <!-- FUNDS -->
+  <section class="page hidden" id="tab-funds">
+    <div class="card rowb"><span>💳 বর্তমান ব্যালেন্স</span><b id="fundBal">৳0</b></div>
+    <div class="card"><h4>ম্যানুয়াল পেমেন্ট মেথড</h4>
+      <p class="mut">মেথড সিলেক্ট করে নিচের নাম্বারে সেন্ড মানি করবেন</p>
+      <div class="paymethods">
+        <button id="pm-bkash" class="pay on" onclick="setPay('bkash')">🩷<br>বিকাশ</button>
+        <button id="pm-nagad" class="pay" onclick="setPay('nagad')">🟠<br>নগদ</button>
+      </div>
+      <label class="lbl" id="payNumLbl">বিকাশ পার্সোনাল নাম্বার</label>
+      <div class="copyrow"><input id="payNum" readonly><button onclick="copyVal('payNum')">কপি</button></div>
+      <label class="lbl">অ্যামাউন্ট (৳)</label>
+      <input id="depAmt" type="number" placeholder="0">
+      <div class="chips" id="amtChips"></div>
+      <label class="lbl">ট্রানজেকশন আইডি (TrxID)</label>
+      <input id="depTrx" placeholder="TrxID লিখুন">
+      <button class="bigbtn" onclick="submitDeposit()">✅ সাবমিট করুন</button>
+    </div>
+    <div class="card"><h4>🎟 রিডিম কোড</h4>
+      <div class="copyrow"><input id="redeemCode" placeholder="কোড লিখুন">
+      <button onclick="redeem()">Redeem</button></div></div>
+    <div class="card"><h4>⇄ ব্যালেন্স ট্রান্সফার</h4>
+      <input id="trTo" placeholder="যাকে পাঠাবেন তার Telegram ID">
+      <input id="trAmt" type="number" placeholder="অ্যামাউন্ট">
+      <button class="bigbtn alt" onclick="transfer()">ট্রান্সফার করুন</button></div>
+  </section>
+
+  <!-- SETTINGS -->
+  <section class="page hidden" id="tab-settings">
+    <div class="card" id="profileCard"></div>
+    <div class="grid2" id="statCards"></div>
+    <div id="settingsMenu"></div>
+  </section>
+
+  <!-- RESELLER API -->
+  <section class="page hidden" id="tab-reseller">
+    <h3 class="sec">🔑 রিসেলার API এক্সেস</h3>
+    <div class="card"><label class="lbl">API URL</label>
+      <div class="copyrow"><input id="apiUrl" readonly><button onclick="copyVal('apiUrl')">কপি</button></div>
+      <label class="lbl">API Key</label>
+      <div class="copyrow"><input id="apiKey" readonly><button onclick="copyVal('apiKey')">কপি</button></div>
+      <p class="mut">এই URL + Key দিয়ে নিজের বট/প্যানেলে সার্ভিস ব্যবহার করতে পারবেন (action=services/add/status/balance)।</p></div>
+    <div class="card"><h4>🤖 নিজের রিসেলার বট তৈরি করুন</h4>
+      <p class="mut" id="resFeeNote"></p>
+      <input id="resBotName" placeholder="আপনার প্যানেলের নাম">
+      <input id="resToken" placeholder="BotFather থেকে পাওয়া Bot Token">
+      <button class="bigbtn" onclick="createResellerBot()">🚀 বট তৈরি করুন</button>
+      <div id="resResult"></div></div>
+    <button class="bigbtn alt" onclick="showTab('settings')">⬅ ফিরে যান</button>
+  </section>
+
+  <nav id="tabbar">
+    <button data-tab="orders" onclick="showTab('orders')">📄<span>ORDERS</span></button>
+    <button data-tab="refer" onclick="showTab('refer')">👥<span>REFER</span></button>
+    <button data-tab="home" class="on" onclick="showTab('home')">🏠<span>HOME</span></button>
+    <button data-tab="funds" onclick="showTab('funds')">👛<span>FUNDS</span></button>
+    <button data-tab="settings" onclick="showTab('settings')">⚙️<span>SETTINGS</span></button>
+  </nav>
+  <button id="supportFab" onclick="openTicket()">🎧</button>
+</main>
+
+<!-- ADMIN -->
+<main id="adminView" class="hidden">
+  <aside id="drawer">
+    <div class="drawer-head"><div>🛡 <b id="drawerName">BEST SMM Panel</b><br><small>👑 বট মালিক</small></div>
+      <button class="iconbtn" onclick="toggleDrawer()">✕</button></div>
+    <div id="drawerMenu"></div>
+  </aside>
+  <div id="adminBody"></div>
+  <button id="adminFab" onclick="toggleDrawer()">▦</button>
+  <button id="backMember" onclick="exitAdmin()">⬅ Member View</button>
+</main>
+
+<!-- MASTER -->
+<main id="masterView" class="hidden">
+  <h3 class="sec">👑 মাস্টার ওনার — সব বট</h3>
+  <div id="masterBots"></div>
+  <button class="bigbtn alt" onclick="exitAdmin()">⬅ Member View</button>
+</main>
+
+<div id="toast"></div>
+<script src="/static/app.js"></script>
+</body></html>
